@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Reading Room</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body id="room" class="bg-white text-black flex items-center justify-center min-h-screen transition-colors duration-500">
+
+  <div class="text-center max-w-xl">
+    <h1 class="text-3xl font-bold mb-4">📖 Digital Reading Room</h1>
+
+    <p class="mb-6">
+      Welcome to your quiet reading space. Click the button to turn off the lights
+      for a comfortable night-reading experience.
+    </p>
+
+    <button id="toggleBtn"
+      class="px-6 py-3 bg-gray-800 text-white rounded-lg shadow hover:bg-gray-700 transition">
+      Turn Off Lights
+    </button>
+  </div>
+
+<script>
+  // Track state (lights are currently ON)
+  let lightsOn = true;
+
+  const button = document.getElementById("toggleBtn");
+  const room = document.getElementById("room");
+
+  button.addEventListener("click", function () {
+
+    // Toggle Tailwind classes (JS is NOT styling directly)
+    room.classList.toggle("bg-white");
+    room.classList.toggle("text-black");
+
+    room.classList.toggle("bg-slate-900");
+    room.classList.toggle("text-white");
+
+    // Update button text using state variable
+    if (lightsOn) {
+      button.innerText = "Turn On Lights";
+      lightsOn = false;
+    } else {
+      button.innerText = "Turn Off Lights";
+      lightsOn = true;
+    }
+  });
+</script>
+
+</body>
+</html>
